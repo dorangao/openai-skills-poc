@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: .
+    image: skills-poc
+    command: npm run start --workspace @skills-poc/api
+    environment:
+      PORT: "3001"
+      SKILLS_PROJECT_ROOT: /app
+      SKILLS_MOCK_MODE: "1"
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./skills:/app/skills
+      - ./.data:/app/.data
+
+  web:
+    build:
+      context: .
+    image: skills-poc
+    command: npm run start --workspace @skills-poc/web
+    environment:
+      API_BASE_URL: http://api:3001
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
